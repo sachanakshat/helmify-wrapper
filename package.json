@@ -1,0 +1,26 @@
+{
+  "name": "helmify-wrapper",
+  "version": "1.0.0",
+  "description": "Local wrapper API for Helmify to interact with Minikube",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [
+    "kubernetes",
+    "minikube",
+    "helm",
+    "kubectl"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "js-yaml": "^4.1.0"
+  }
+}
+
