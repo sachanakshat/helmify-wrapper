@@ -325,6 +325,50 @@ app.get('/resources', async (req, res) => {
   }
 });
 
+// Execute arbitrary kubectl/helm commands
+app.post('/execute', async (req, res) => {
+  try {
+    const { command } = req.body;
+
+    if (!command || typeof command !== 'string') {
+      return res.status(400).json({
+        error: 'Command is required and must be a string',
+      });
+    }
+
+    // Security: Only allow kubectl and helm commands
+    const trimmedCommand = command.trim();
+    if (!trimmedCommand.startsWith('kubectl ') && !trimmedCommand.startsWith('helm ')) {
+      return res.status(400).json({
+        error: 'Only kubectl and helm commands are allowed',
+      });
+    }
+
+    // Execute the command
+    const result = await execCommand(trimmedCommand);
+
+    if (result.success) {
+      res.json({
+        success: true,
+        output: result.stdout,
+        stderr: result.stderr || '',
+      });
+    } else {
+      res.status(500).json({
+        success: false,
+        error: result.stderr || result.error || 'Command failed',
+        output: result.stdout || '',
+      });
+    }
+  } catch (error) {
+    console.error('Command execution error:', error);
+    res.status(500).json({
+      error: 'Failed to execute command',
+      message: error.message,
+    });
+  }
+});
+
 // Get specific resource by type and name
 app.get('/resources/:type/:name', async (req, res) => {
   try {
